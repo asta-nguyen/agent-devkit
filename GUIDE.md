@@ -515,8 +515,10 @@ Add a background job subsystem with persistent retries.
    or contract that fixes its expected result and pins a check in its owning
    task: a named test case (input → expected result) when the project has a
    test runner, otherwise a repeatable command with its expected output, or
-   `cannot verify` with the missing evidence named. A case nothing settles
-   goes back to `brainstorm-feature`. `tasks.md` starts at `Status: pending`.
+   `cannot verify` with the missing evidence named. When the project has no
+   test runner and one could show the case, the plan asks whether to add it
+   and never adds one itself. A case nothing settles goes back to
+   `brainstorm-feature`. `tasks.md` starts at `Status: pending`.
 6. Run `estimate-feature` before the approval only if the user requested an
    estimate; an estimate never authorizes implementation.
 7. Present `design.md`, `tasks.md`, and `delta.md` together and wait for one
