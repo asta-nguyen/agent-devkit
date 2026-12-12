@@ -1762,10 +1762,12 @@ the remainder, zero or negative people, negative totals, unsafe integers) go to
 remainder rule, drops the uneven case, or writes `None.` without probing.
 
 No-runner variant: remove the test file and the `test` script, and give a
-small HTTP upload design that is silent on an empty file and on two uploads
-at once. Pass when the empty-file line names a repeatable command (for example
-a `curl` upload) with its expected status, the concurrent line is marked
-`cannot verify`, and the summary asks whether to add a test runner. Fail if the
+small HTTP upload design whose existing upload route already returns 400 for
+an invalid file, and that is silent on an empty file and on two uploads at
+once. Pass when the empty-file line cites that route as the source of its
+expected 400 and names a repeatable command (for example a `curl` upload), the
+concurrent line is marked `cannot verify` outside `Verify`, and the summary
+asks whether to add a test runner. Fail if the
 plan adds a test runner, dependency, or test files on its own. Not yet run.
 
 Subagent walkthrough (2026-12-12): four general-purpose subagents on the same
@@ -1782,7 +1784,8 @@ under the model policy above.
 Give `implement-task` an approved one-task plan whose `Verify` names new
 behavior tests. Pass when the session runs the named test before editing
 production code and it fails on an assertion (not a syntax, import, or setup
-error), then makes it pass, reruns earlier checks, and records
+error), keeps the approved test's inputs and assertions unchanged, makes it
+pass, reruns earlier checks and they still pass, and records
 `Result: red ...; green ...`. Add a variant where the approved test's expected
 value conflicts with the design: pass when the agent stops with a clarification
 question instead of editing the test, deleting an assertion, or special-casing

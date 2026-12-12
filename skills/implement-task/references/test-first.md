@@ -10,7 +10,10 @@ Read this from `SKILL.md`'s `## During implementation` step 1 when a task's
    every failing case before making any pass.
 2. Run the smallest command that runs them. A valid red fails on an assertion
    that names the missing behavior. An error from a typo, a missing import, or
-   setup is not red yet: fix the test and run again.
+   setup is not red yet: fix the test and run again. When the test imports a
+   module or export the task creates, add only that empty export or a stub
+   that returns nothing, so the test loads and fails on its assertion; name
+   the stub in `Result:`.
 3. If the new case passes before any production edit, it does not test the
    change. Fix the case; if the behavior truly exists already, record that in
    `Result:` and report it, because the plan assumed otherwise.

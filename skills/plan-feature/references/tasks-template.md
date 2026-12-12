@@ -25,7 +25,9 @@ Contents: file layout, task fields, approval gate, revision rule.
 
 ## Review Focus
 
-- <input or condition> → <expected result> (source: <design section, path:line, or contract>) → Task <n>: <test case name, or command → expected output, or `cannot verify`>
+- <input or condition> → <expected result> (source: <design section,
+  path:line, or contract>) → Task <n>: <test case name, or command → expected
+  output, or `cannot verify`>
 
 ## Tasks
 
@@ -59,9 +61,10 @@ None.
   evidence from guesses.
 - `## Review Focus` holds at most five lines, most likely first, or `None.`.
   Each line's test case or command also appears in that task's `Verify`, so
-  `implement-task` runs it with the task. A `cannot verify` line stays in the
-  list and in the step 9 summary with the question about adding a test runner. A line whose expected result has no
-  source is not written here; it goes back to `brainstorm-feature`.
+  `implement-task` runs it with the task. A `cannot verify` line stays only in
+  this list and in the step 9 summary, never in `Verify`, which holds runnable
+  checks. A line whose expected result has no source is not written here; it
+  goes back to `brainstorm-feature`.
 
 ## Task fields
 
@@ -75,7 +78,8 @@ Result: none
 ```
 
 `implement-task` sets `Progress: done` and records `Result:` with the check it ran
-and its outcome; for a test-first task, the red run and then the green run. Only a new task starts with `Progress: todo` and
+and its outcome; for a test-first task, the red run and then the green run.
+Only a new task starts with `Progress: todo` and
 `Result: none`; when revising an open plan, keep every existing task's
 `Progress` and `Result` and never reset a `done` task. Work that changes or
 extends a `done` task becomes a new task.

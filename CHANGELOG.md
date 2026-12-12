@@ -39,9 +39,12 @@
   `read-codebase-context`'s source-less impact-map rule moves to
   `references/source-less-map.md`. Both skills regain room under their
   character caps; the caps are unchanged.
-- The OpenCode plugin strips `SKILL.md` frontmatter with CRLF line endings too.
 - README and README.vi state that the session hooks, `--status`, and the wiki
   validator need Node.js on `PATH`.
+
+### Fixed
+
+- The OpenCode plugin strips `SKILL.md` frontmatter with CRLF line endings too.
 
 ## [0.10.0] - 2026-10-19
 

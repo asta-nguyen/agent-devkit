@@ -78,8 +78,9 @@ Create the folder only when writing the plan.
    result; the design's silence approves no behavior, so otherwise call
    `brainstorm-feature`. Use a named test case (input → expected result) when
    the project has a test runner, else a repeatable command with its expected
-   output. If no check can show the case, mark the line `cannot verify` and ask
-   in step 9 whether to add a test runner; never add one yourself. Write
+   output. If no check can show the case, mark the line `cannot verify` and name
+   the missing evidence in step 9; ask whether to add a test runner only when
+   the project has none and one could show it. Never add one yourself. Write
    `None.` only after probing.
 5. Add `## Approval Gate` and `## Decision Log` as the template shows. A new
    `tasks.md` is `Status: pending`; revisions follow the template's revision rule.
@@ -96,10 +97,11 @@ Create the folder only when writing the plan.
    summary in the user's language with links to the written files: **Goal**;
    **Scope and impact**; **Tasks** (count and ordered titles); **Verification**
    (checks and Review Focus lines, naming any limit); **Documentation** (pages
-   to update, or wiki not applicable); **Risks and decisions**. Summarize the actual design and tasks,
-   not a second plan. State whether approval authorizes implementation or the
-   request stops at planning. Unresolved material decisions return to
-   `brainstorm-feature`; never present the plan as ready to implement.
+   to update, or wiki not applicable); **Risks and decisions**. Summarize the
+   actual design and tasks, not a second plan. State whether approval
+   authorizes implementation or the request stops at planning. Unresolved
+   material decisions return to `brainstorm-feature`; never present the plan as
+   ready to implement.
    Apply the template's revision rule first: an existing plan that stays approved
    is summarized without a new approval request. Otherwise present `design.md`,
    `tasks.md`, any `delta.md`, and the requested estimate together and ask for one
@@ -135,8 +137,8 @@ material changes leave the gate pending); **global constraints** (each copied
 from the design and consistent with every task, or `None.`); **edge cases** (each
 mapped to a task and check, with unresolved behavior routed to
 `brainstorm-feature`); **review focus** (every line names its expected-result
-source and a test case, repeatable check, or `cannot verify` in its owning
-task's `Verify`, or `None.` after the probes).
+source and a test case or repeatable check in its owning task's `Verify`, or is
+marked `cannot verify` outside `Verify`; or `None.` after the probes).
 
 Prefer the fewest tasks that make the sequence and verification unambiguous.
 
