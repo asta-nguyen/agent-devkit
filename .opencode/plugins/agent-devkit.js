@@ -18,7 +18,7 @@ export const AgentDevkitPlugin = async () => {
     }
 
     const fullContent = fs.readFileSync(skillPath, "utf8");
-    const content = fullContent.replace(/^---\n[\s\S]*?\n---\n/, "");
+    const content = fullContent.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "");
     const toolMapping = `**Tool Mapping for OpenCode:**
 When skills request actions, use these OpenCode equivalents:
 - Create or update todos → \`todowrite\`

@@ -69,6 +69,12 @@ This repository is the source tree for developing skills. Keep canonical skill
 files under `skills/`; do not add an installation mirror under
 `.agents/skills/`.
 
+The Codex, Claude Code, Cursor, and Devin session hooks, the `--status`
+command, and the `document-wiki` validator run `node`, so Node.js must be on
+`PATH` (CI tests Node 22). Without it the hook fails and the session starts
+without the bootstrap; invoke `using-devkit` manually. OpenCode loads its plugin
+in its own runtime.
+
 - **Codex:** `.codex-plugin/` and `hooks/hooks.json` provide the optional plugin
   integration and `SessionStart` bootstrap.
 - **Claude Code:** `.claude-plugin/` points to

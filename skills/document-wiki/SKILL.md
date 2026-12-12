@@ -61,13 +61,9 @@ Standalone wiki requests use the Workflow and its selection gate.
 ## Convert a legacy target page
 
 Use this when a design or bug fix must write a delta against a page that still
-uses `## Business rules`. It runs before the delta is written; the task's named
-affected page is its selection, and conversion needs no other approval because
-it changes format, not behavior. Read `references/legacy-conversion.md` before
-converting. If any existing rule cannot be verified against current source, mark
-the page `[~]` as a `verification limit`, leave it unchanged, return the exact
-missing evidence, and stop; the caller stops too. A rule contradicted by source
-is a `confirmed content gap`: report it and do not silently fix it.
+uses `## Business rules`, before the delta is written. Follow
+`references/legacy-conversion.md`; if a rule cannot be verified, the page stays
+unchanged and the caller stops.
 
 ## Merge a task delta
 

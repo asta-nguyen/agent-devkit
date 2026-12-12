@@ -13,6 +13,20 @@
   scans: it adds one line naming this exact command so an agent can run it when
   the user asks for progress instead of opening every `tasks.md`. OpenCode's
   plugin does not add the line.
+- GitHub Actions workflow `.github/workflows/test.yml` runs `npm test` on
+  Node 22 for pushes to `main` and for pull requests.
+- `.gitattributes` keeps LF line endings on every checkout, including Windows.
+
+### Changed
+
+- `document-wiki`'s `## Convert a legacy target page` now points to
+  `references/legacy-conversion.md`, which already held the same steps.
+  `read-codebase-context`'s source-less impact-map rule moves to
+  `references/source-less-map.md`. Both skills regain room under their
+  character caps; the caps are unchanged.
+- The OpenCode plugin strips `SKILL.md` frontmatter with CRLF line endings too.
+- README and README.vi state that the session hooks, `--status`, and the wiki
+  validator need Node.js on `PATH`.
 
 ## [0.10.0] - 2026-10-19
 
