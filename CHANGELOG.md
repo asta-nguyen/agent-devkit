@@ -26,9 +26,11 @@
   runner (the plan never adds one). A line with no source goes back to
   `brainstorm-feature`. `review-and-verify` treats a line without its passing
   test or check as a blocker and a `cannot verify` line as a limit.
-- `implement-task` runs a behavior test red before the production edit and
-  green after, with earlier checks still green, and records both runs in
-  `Result:`. New `references/test-first.md` holds the cycle, the exceptions,
+- `implement-task` runs a behavior test, or a repeatable command when there is
+  no test runner, red before the production edit and green after, with
+  earlier checks still green, and records both runs in `Result:`. A case the
+  plan names as keeping existing behavior may pass first and is recorded as
+  preserved. New `references/test-first.md` holds the cycle, the exceptions,
   and test-integrity rules: never loosen, skip, or rewrite an approved test or
   copy actual output into an expected value to get green.
 

@@ -85,9 +85,10 @@ decisions (`review-and-verify`, `context-handoff`) read this same list.
    `../using-devkit/references/legacy.md`). After a task's `Verify` check passes,
    set `Progress: done` and `Result: <check> — <outcome>` before the next task. A
    failing task stays `todo`; fix it within scope and rerun the check, under the
-   stop rule in "After implementation" step 3. When `Verify` is a test of new
-   or changed behavior, follow `references/test-first.md`: see it fail on an
-   assertion before the production edit, then pass with earlier checks still
+   stop rule in "After implementation" step 3. When `Verify` is a test or
+   repeatable command for new or changed behavior, follow
+   `references/test-first.md`: see it fail before the production edit (a
+   plan-named preservation case may pass), then pass with earlier checks still
    green, and record both runs in `Result:`. Continue until every task is
    `done`, unless a stop condition applies. For a source-less project, bootstrap
    the first planned entry point as part of its approved task, then read the

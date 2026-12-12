@@ -1,7 +1,8 @@
 # Test-first tasks
 
 Read this from `SKILL.md`'s `## During implementation` step 1 when a task's
-`Verify` is a test that protects new or changed behavior.
+`Verify` is a test or repeatable command that protects new or changed
+behavior.
 
 ## Cycle
 
@@ -14,14 +15,18 @@ Read this from `SKILL.md`'s `## During implementation` step 1 when a task's
    module or export the task creates, add only that empty export or a stub
    that returns nothing, so the test loads and fails on its assertion; name
    the stub in `Result:`.
-3. If the new case passes before any production edit, it does not test the
-   change. Fix the case; if the behavior truly exists already, record that in
-   `Result:` and report it, because the plan assumed otherwise.
+3. If a new-behavior case passes before any production edit, it does not test
+   the change. Fix the case; if the behavior truly exists already, record that
+   in `Result:` and report it, because the plan assumed otherwise. A case the
+   plan names as keeping existing behavior, with its source, may pass first:
+   leave it unchanged, record it as `preserved` in `Result:`, and keep it green
+   after the edit.
 4. Make the smallest production change that turns it green (`## Implementation
    ladder`), then rerun the task's check and the checks of earlier `done` tasks
    that cover the same files or interfaces. A check that was green must stay
    green.
-5. Record `Result: red <failing assertion>; green <check> — <outcome>`.
+5. Record `Result: red <failing assertion>; green <check> — <outcome>`, and
+   list any `preserved` case.
 
 A case found while coding that keeps approved behavior gets a test in the same
 task. A case that needs a new behavior decision stops editing and follows

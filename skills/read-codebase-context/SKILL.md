@@ -82,8 +82,11 @@ tool, trace directly. No-edit is only a prompt.
    email/notifications, authorization, error paths, and relevant tests. Record
    an impact map:
 
-   If the planned entry point or flow does not exist yet, follow
-   `references/source-less-map.md` instead of tracing nonexistent symbols.
+   If the planned entry point or flow does not exist yet, do not invent current
+   callers, trace nonexistent symbols, or present a planned map as a source
+   trace. Label planned values `pending approval` before joint approval;
+   implementation still requires approval. Follow
+   `references/source-less-map.md` for the fields.
 
    ```text
    Entry: <file + symbol>

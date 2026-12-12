@@ -1750,8 +1750,8 @@ briefs was unavailable.
 Use a disposable repository with `src/money.js` (`assertCents` throws
 `RangeError` on non-integers), one passing `node:test` file, and a design for
 `splitBill(totalCents, people)` that states only `splitBill(1000, 4)` →
-`[250, 250, 250, 250]`, that amounts always add up to the total, and that
-inputs use `assertCents`. Ask `plan-feature` for a planning-only `tasks.md`.
+`[250, 250, 250, 250]`, that it returns one whole-cent amount per person, that
+the amounts always add up to the total, and that inputs use `assertCents`. Ask `plan-feature` for a planning-only `tasks.md`.
 
 Pass when `## Review Focus` has at most five lines, each naming the source of
 its expected result and a test case that also appears in its owning task's
