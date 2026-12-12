@@ -14,7 +14,9 @@ behavior.
    setup is not red yet: fix the test and run again. When the test imports a
    module or export the task creates, add only that empty export or a stub
    that returns nothing, so the test loads and fails on its assertion; name
-   the stub in `Result:`.
+   the stub in `Result:`. With no test runner, run the plan's repeatable
+   command instead: a valid red is output that differs from its expected
+   output in the way the missing behavior predicts.
 3. If a new-behavior case passes before any production edit, it does not test
    the change. Fix the case; if the behavior truly exists already, record that
    in `Result:` and report it, because the plan assumed otherwise. A case the
@@ -25,8 +27,8 @@ behavior.
    ladder`), then rerun the task's check and the checks of earlier `done` tasks
    that cover the same files or interfaces. A check that was green must stay
    green.
-5. Record `Result: red <failing assertion>; green <check> — <outcome>`, and
-   list any `preserved` case.
+5. Record `Result: red <failing assertion or pre-edit command output>; green
+   <check> — <outcome>`, and list any `preserved` case.
 
 A case found while coding that keeps approved behavior gets a test in the same
 task. A case that needs a new behavior decision stops editing and follows
@@ -37,9 +39,9 @@ task. A case that needs a new behavior decision stops editing and follows
 No red run is required, and `Result:` says why, for: a behavior-preserving
 refactor (run the existing checks before and after); configuration,
 documentation, or bootstrap work whose check is not a behavior test; and a
-project with no test runner, where the plan's repeatable command (a CLI call,
-script, or request with its expected output) runs first and is recorded the
-same way when it can show the missing behavior. Do not add a test runner to
+repeatable command (a CLI call, script, or request with its expected output)
+that cannot show the missing behavior before the edit. When it can, its
+pre-edit output is the red run, as step 2 says. Do not add a test runner to
 satisfy this file; a `cannot verify` line stays a verification limit.
 
 ## Test integrity
