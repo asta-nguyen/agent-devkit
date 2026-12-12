@@ -16,6 +16,21 @@
 - GitHub Actions workflow `.github/workflows/test.yml` runs `npm test` on
   Node 22 for pushes to `main` and for pull requests.
 - `.gitattributes` keeps LF line endings on every checkout, including Windows.
+- `plan-feature` writes `## Review Focus` in `tasks.md`: up to five input
+  classes or failure modes the design is silent on, found with a short probe
+  list (zero/one/many, blank input, limits, invalid or duplicate input, a
+  failing dependency, concurrent use, order and state). Each line names the
+  source of its expected result and a check in its owning task: a test case
+  when the project has a test runner, otherwise a repeatable command with its
+  expected output, or `cannot verify` with a question about adding a test
+  runner (the plan never adds one). A line with no source goes back to
+  `brainstorm-feature`. `review-and-verify` treats a line without its passing
+  test or check as a blocker and a `cannot verify` line as a limit.
+- `implement-task` runs a behavior test red before the production edit and
+  green after, with earlier checks still green, and records both runs in
+  `Result:`. New `references/test-first.md` holds the cycle, the exceptions,
+  and test-integrity rules: never loosen, skip, or rewrite an approved test or
+  copy actual output into an expected value to get green.
 
 ### Changed
 

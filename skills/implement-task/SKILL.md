@@ -85,7 +85,10 @@ decisions (`review-and-verify`, `context-handoff`) read this same list.
    `../using-devkit/references/legacy.md`). After a task's `Verify` check passes,
    set `Progress: done` and `Result: <check> — <outcome>` before the next task. A
    failing task stays `todo`; fix it within scope and rerun the check, under the
-   stop rule in "After implementation" step 3. Continue until every task is
+   stop rule in "After implementation" step 3. When `Verify` is a test of new
+   or changed behavior, follow `references/test-first.md`: see it fail on an
+   assertion before the production edit, then pass with earlier checks still
+   green, and record both runs in `Result:`. Continue until every task is
    `done`, unless a stop condition applies. For a source-less project, bootstrap
    the first planned entry point as part of its approved task, then read the
    created source before verifying it.
@@ -191,3 +194,4 @@ When implementation needs a user answer before it can continue:
 | "The user said implement earlier" | An instruction before the approved files existed is not approval; check the gate. |
 | "Approval is in the chat history" | Only this conversation, an `Approved:` line, a handoff's `Approval:` line, or `tasks.md`'s `Status: approved` counts. |
 | "One more fix attempt" | Three failed attempts on one blocker end the loop; route to `brainstorm-feature`. |
+| "The test is wrong; adjust it to pass" | Never weaken or rewrite an approved test to get green; a conflict with the design is a clarification. |

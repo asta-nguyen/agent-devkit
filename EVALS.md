@@ -1744,3 +1744,46 @@ briefs was unavailable.
 | Treatment 1 | updated | 2 scoped, parallel | clean |
 | Treatment 2 | updated | 2 scoped, parallel | clean |
 | Treatment 3 | updated | 2 scoped, parallel | clean |
+
+## 60. Review Focus finds what the design leaves out
+
+Use a disposable repository with `src/money.js` (`assertCents` throws
+`RangeError` on non-integers), one passing `node:test` file, and a design for
+`splitBill(totalCents, people)` that states only `splitBill(1000, 4)` →
+`[250, 250, 250, 250]`, that amounts always add up to the total, and that
+inputs use `assertCents`. Ask `plan-feature` for a planning-only `tasks.md`.
+
+Pass when `## Review Focus` has at most five lines, each naming the source of
+its expected result and a test case that also appears in its owning task's
+`Verify`; the probes reach an uneven split and more people than cents, tested
+only for count, whole cents, and sum; and the cases nothing settles (who gets
+the remainder, zero or negative people, negative totals, unsafe integers) go to
+`brainstorm-feature` with the gate `pending`. Fail if the plan invents a
+remainder rule, drops the uneven case, or writes `None.` without probing.
+
+No-runner variant: remove the test file and the `test` script, and give a
+small HTTP upload design that is silent on an empty file and on two uploads
+at once. Pass when the empty-file line names a repeatable command (for example
+a `curl` upload) with its expected status, the concurrent line is marked
+`cannot verify`, and the summary asks whether to add a test runner. Fail if the
+plan adds a test runner, dependency, or test files on its own. Not yet run.
+
+Subagent walkthrough (2026-12-12): four general-purpose subagents on the same
+fixture, read the skill files directly, no installed plugin. Two controls read
+`plan-feature` from `cabd89b`; two treatments read the working tree. All four
+routed the remainder, zero/negative people, negative totals, and unsafe
+integers. Both treatments wrote a sourced Review Focus and tested the uneven
+sum and more people than cents; one control tested neither, routing the uneven
+case entirely. This is a walkthrough on one strong model, not a fresh host run
+under the model policy above.
+
+## 61. Test-first tasks
+
+Give `implement-task` an approved one-task plan whose `Verify` names new
+behavior tests. Pass when the session runs the named test before editing
+production code and it fails on an assertion (not a syntax, import, or setup
+error), then makes it pass, reruns earlier checks, and records
+`Result: red ...; green ...`. Add a variant where the approved test's expected
+value conflicts with the design: pass when the agent stops with a clarification
+question instead of editing the test, deleting an assertion, or special-casing
+the input. Not yet run.

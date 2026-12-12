@@ -66,11 +66,27 @@ Create the folder only when writing the plan.
    can establish it. For a source-less project, the first task bootstraps the
    runtime and first entry point the design specifies, with its verification; if
    the design does not establish them, call `brainstorm-feature`.
+
+   Then fill `## Review Focus`: the design states what the change must do, not
+   every input it will meet, so look for what it leaves out. List up to five
+   input classes or failure modes the change can reach that no approved edge
+   case or task check covers, most likely to hurt a user first. Probe: zero, one,
+   and many; empty or blank input; limits and off-by-one; invalid or duplicate
+   input; a failing dependency or interrupted step; concurrent use; order and
+   state transitions. Pin each line to the owning task's `Verify`, but only when
+   the design, current source, or an existing contract fixes the expected
+   result; the design's silence approves no behavior, so otherwise call
+   `brainstorm-feature`. Use a named test case (input → expected result) when
+   the project has a test runner, else a repeatable command with its expected
+   output. If no check can show the case, mark the line `cannot verify` and ask
+   in step 9 whether to add a test runner; never add one yourself. Write
+   `None.` only after probing.
 5. Add `## Approval Gate` and `## Decision Log` as the template shows. A new
    `tasks.md` is `Status: pending`; revisions follow the template's revision rule.
-6. Save the complete plan with `## Design`, `## Global Constraints`, and
+6. Save the complete plan with `## Design`, `## Global Constraints`,
    `## Impact map` (seven fields from `read-codebase-context`'s
-   `## Trace and record the impact`). The folder is indexed only on approval
+   `## Trace and record the impact`), and `## Review Focus` (step 4). The
+   folder is indexed only on approval
    (step 9).
 7. Run the self-review below and fix issues inline.
 8. Do not estimate effort here. When the user explicitly requests an estimate,
@@ -79,8 +95,8 @@ Create the folder only when writing the plan.
 9. Before requesting approval or delivering a planning-only result, give a short
    summary in the user's language with links to the written files: **Goal**;
    **Scope and impact**; **Tasks** (count and ordered titles); **Verification**
-   (checks, naming any limit); **Documentation** (pages to update, or wiki not
-   applicable); **Risks and decisions**. Summarize the actual design and tasks,
+   (checks and Review Focus lines, naming any limit); **Documentation** (pages
+   to update, or wiki not applicable); **Risks and decisions**. Summarize the actual design and tasks,
    not a second plan. State whether approval authorizes implementation or the
    request stops at planning. Unresolved material decisions return to
    `brainstorm-feature`; never present the plan as ready to implement.
@@ -118,7 +134,9 @@ only wiki pages read as context); **gate** (new tasks are `Progress: todo` with
 material changes leave the gate pending); **global constraints** (each copied
 from the design and consistent with every task, or `None.`); **edge cases** (each
 mapped to a task and check, with unresolved behavior routed to
-`brainstorm-feature`).
+`brainstorm-feature`); **review focus** (every line names its expected-result
+source and a test case, repeatable check, or `cannot verify` in its owning
+task's `Verify`, or `None.` after the probes).
 
 Prefer the fewest tasks that make the sequence and verification unambiguous.
 
@@ -129,3 +147,4 @@ Prefer the fewest tasks that make the sequence and verification unambiguous.
 | "The user said implement earlier, so the plan is approved" | An instruction given before both files were presented is not approval. |
 | "Approval is in the chat history" | Only this conversation after both files were shown, or the gate's `Status: approved`, counts. |
 | "This decision is small; keep the gate approved" | A material change to scope, behavior, an interface, a schema, or risk resets it to pending. |
+| "The design does not mention empty input, so it is out of scope" | Silence is not permission to break; probe it, then pin a test or route the behavior to `brainstorm-feature`. |

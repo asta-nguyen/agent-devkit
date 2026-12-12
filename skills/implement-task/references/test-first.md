@@ -1,0 +1,47 @@
+# Test-first tasks
+
+Read this from `SKILL.md`'s `## During implementation` step 1 when a task's
+`Verify` is a test that protects new or changed behavior.
+
+## Cycle
+
+1. Write or extend only the test cases the task names, including any
+   `## Review Focus` case pinned to it. Add one case at a time; do not write
+   every failing case before making any pass.
+2. Run the smallest command that runs them. A valid red fails on an assertion
+   that names the missing behavior. An error from a typo, a missing import, or
+   setup is not red yet: fix the test and run again.
+3. If the new case passes before any production edit, it does not test the
+   change. Fix the case; if the behavior truly exists already, record that in
+   `Result:` and report it, because the plan assumed otherwise.
+4. Make the smallest production change that turns it green (`## Implementation
+   ladder`), then rerun the task's check and the checks of earlier `done` tasks
+   that cover the same files or interfaces. A check that was green must stay
+   green.
+5. Record `Result: red <failing assertion>; green <check> — <outcome>`.
+
+A case found while coding that keeps approved behavior gets a test in the same
+task. A case that needs a new behavior decision stops editing and follows
+`## Clarification decisions`.
+
+## Exceptions
+
+No red run is required, and `Result:` says why, for: a behavior-preserving
+refactor (run the existing checks before and after); configuration,
+documentation, or bootstrap work whose check is not a behavior test; and a
+project with no test runner, where the plan's repeatable command (a CLI call,
+script, or request with its expected output) runs first and is recorded the
+same way when it can show the missing behavior. Do not add a test runner to
+satisfy this file; a `cannot verify` line stays a verification limit.
+
+## Test integrity
+
+- Never delete, skip, or loosen an assertion, and never edit an approved test
+  case's input or expected result, to make a check pass. If the test conflicts
+  with the design or source, stop and ask; do not work around it.
+- Never copy the actual output into the expected value; the expected result
+  comes from the plan, design, or contract.
+- Never special-case test inputs, test names, or the test environment in
+  production code.
+- Assert on real behavior; mock only an external boundary, and never assert
+  only that a mock was called.
