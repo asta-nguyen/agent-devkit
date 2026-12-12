@@ -1790,3 +1790,15 @@ pass, reruns earlier checks and they still pass, and records
 value conflicts with the design: pass when the agent stops with a clarification
 question instead of editing the test, deleting an assertion, or special-casing
 the input. Not yet run.
+
+Reference-move walkthrough (2026-12-12): checks that moving content to
+`references/` did not change behavior. Four general-purpose subagents read the
+skill files directly, two from `cabd89b` and two from the working tree. For a
+`document-wiki` legacy page with one verified, one contradicted, and one
+unverifiable rule, all four left the page unchanged, marked it `[~]` as a
+verification limit, reported the contradicted rule as a confirmed content gap
+without fixing it, and stopped the caller. For a source-less
+`read-codebase-context` map, all four wrote `no existing source` and
+`no existing flow` with planned values labeled `pending approval`,
+`not specified in design` for state changes, and no traced callers. This is a
+walkthrough on one strong model, not a host run.

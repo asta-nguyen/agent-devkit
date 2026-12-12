@@ -62,12 +62,14 @@ ${toolMapping}
         part.type === "text" && part.text.includes("AGENT-DEVKIT:ACTIVE")
       ))) return;
 
+      // Keep only the message identity: a copied id would duplicate the first
+      // part's, and a copied `ignored` flag would make OpenCode drop the text.
       const firstPart = firstUser.parts[0];
-      firstUser.parts.unshift({
-        ...firstPart,
-        type: "text",
-        text: bootstrap,
-      });
+      const injected = { type: "text", text: bootstrap };
+      if (firstPart.sessionID) injected.sessionID = firstPart.sessionID;
+      if (firstPart.messageID) injected.messageID = firstPart.messageID;
+      if (firstPart.id) injected.id = `${firstPart.id}-agent-devkit`;
+      firstUser.parts.unshift(injected);
     },
   };
 };

@@ -62,8 +62,10 @@ Standalone wiki requests use the Workflow and its selection gate.
 
 Use this when a design or bug fix must write a delta against a page that still
 uses `## Business rules`, before the delta is written. Follow
-`references/legacy-conversion.md`; if a rule cannot be verified, the page stays
-unchanged and the caller stops.
+`references/legacy-conversion.md`. If any rule cannot be verified, mark the
+page `[~]` as a `verification limit`, leave it unchanged, return the exact
+missing evidence, and stop; the caller stops too. Report a rule contradicted by
+source as a `confirmed content gap`; never silently fix it.
 
 ## Merge a task delta
 

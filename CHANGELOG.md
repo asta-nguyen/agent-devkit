@@ -36,6 +36,9 @@
 
 ### Changed
 
+- `brainstorm-feature`'s character cap rises from 11000 to 12000 (target
+  11500), so its inline steps keep room to grow without moving to
+  `references/`. Other caps are unchanged.
 - `document-wiki`'s `## Convert a legacy target page` now points to
   `references/legacy-conversion.md`, which already held the same steps.
   `read-codebase-context`'s source-less impact-map rule moves to
@@ -47,6 +50,9 @@
 ### Fixed
 
 - The OpenCode plugin strips `SKILL.md` frontmatter with CRLF line endings too.
+- The OpenCode plugin's bootstrap part no longer copies the first user part's
+  id, `ignored` flag, or metadata; it keeps only the session and message ids
+  and gets its own part id.
 
 ## [0.10.0] - 2026-10-19
 

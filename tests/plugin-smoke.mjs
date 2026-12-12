@@ -11,7 +11,8 @@ const validatorPath = path.join(repoRoot, "skills/document-wiki/scripts/validate
 const skillsRoot = path.join(repoRoot, "skills");
 
 // One character cap per skill (design: 2026-10-14-skill-context-budget, cap
-// table; raised for two skills by D1 of change 2026-10-18-read-only-delegation).
+// table; raised for two skills by D1 of change 2026-10-18-read-only-delegation,
+// and for brainstorm-feature on 2026-12-12 instead of moving its steps out).
 // Target = cap minus a reserve for approved follow-up additions; both
 // are printed, and only the cap fails. Characters are bytes, as `wc -c` counts
 // them. A skill missing from this map fails, so a new skill gets a deliberate
@@ -20,7 +21,7 @@ const ENFORCE_CAPS = true;
 const SKILL_CAPS = {
   "using-devkit": { cap: 6000, target: 5900 },
   "read-codebase-context": { cap: 6500, target: 6500 },
-  "brainstorm-feature": { cap: 11000, target: 11000 },
+  "brainstorm-feature": { cap: 12000, target: 11500 },
   "plan-feature": { cap: 11000, target: 10800 },
   "implement-task": { cap: 11000, target: 10200 },
   "document-wiki": { cap: 12000, target: 12000 },
@@ -281,6 +282,27 @@ assert.match(output.messages[0].parts[0].text, /AGENT-DEVKIT:ACTIVE/);
 assert.equal(output.messages[0].parts.length, 2);
 await plugin["experimental.chat.messages.transform"]({}, output);
 assert.equal(output.messages[0].parts.length, 2);
+
+// The injected part must not copy the first part's id or its ignored flag: a
+// duplicate id can collide where parts are keyed by id, and OpenCode drops a
+// text part marked ignored before it reaches the model.
+const partOutput = {
+  messages: [{
+    info: { role: "user", id: "msg_1", sessionID: "ses_1" },
+    parts: [{
+      id: "prt_1", sessionID: "ses_1", messageID: "msg_1", type: "text",
+      text: "hi", ignored: true, metadata: { from: "other" },
+    }],
+  }],
+};
+await plugin["experimental.chat.messages.transform"]({}, partOutput);
+const [injected, original] = partOutput.messages[0].parts;
+assert.match(injected.text, /AGENT-DEVKIT:ACTIVE/);
+assert.notEqual(injected.id, original.id);
+assert.equal(injected.sessionID, "ses_1");
+assert.equal(injected.messageID, "msg_1");
+assert.equal(injected.ignored, undefined);
+assert.equal(injected.metadata, undefined);
 
 const releaseVersion = JSON.parse(fs.readFileSync(path.join(repoRoot, "package.json"), "utf8")).version;
 const escapedReleaseVersion = releaseVersion.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
