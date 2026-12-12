@@ -126,7 +126,9 @@ Review the diff for:
   `CONVENTIONS.md` whose scope matches the changed files (most specific wins);
   cite `path:line`. With none recorded, report `not-applicable`; do not fail.
 
-Compare the implementation and fresh evidence with every approved edge case.
+Compare the implementation and fresh evidence with every approved edge case
+and `## Review Focus` line; a line without its passing test or check is a
+blocker, and a `cannot verify` line is a verification limit.
 Report every blocker, non-blocker, spec gap, and complexity finding with
 `path:line`, the problem, and why it matters (a bare filename is not
 actionable). Required behavior that diff, source, tests, or fresh output cannot

@@ -509,7 +509,16 @@ Add a background job subsystem with persistent retries.
 5. Call `plan-feature`, which writes `tasks.md` beside `design.md` with ordered
    tasks. The tasks copy cross-task rules from the design into
    `## Global Constraints` and map each edge case to a task and verification
-   check. `tasks.md` starts at `Status: pending`.
+   check. `## Review Focus` lists up to five inputs or failure modes the
+   design is silent on (empty input, limits, duplicates, a failing
+   dependency, concurrent use). Each line names the design section, source,
+   or contract that fixes its expected result and pins a check in its owning
+   task: a named test case (input → expected result) when the project has a
+   test runner, otherwise a repeatable command with its expected output, or
+   `cannot verify` with the missing evidence named. When the project has no
+   test runner and one could show the case, the plan asks whether to add it
+   and never adds one itself. A case nothing settles goes back to
+   `brainstorm-feature`. `tasks.md` starts at `Status: pending`.
 6. Run `estimate-feature` before the approval only if the user requested an
    estimate; an estimate never authorizes implementation.
 7. Present `design.md`, `tasks.md`, and `delta.md` together and wait for one
@@ -520,7 +529,12 @@ Add a background job subsystem with persistent retries.
    `setup-codebase` first.
 9. Call `implement-task`. It works through tasks in order,
     marking each `Progress: done` with a `Result:` once its `Verify` check
-    passes, so any session can see where work stopped. It may record a
+    passes, so any session can see where work stopped. A task whose check is
+    a test of new or changed behavior runs that test red before the production
+    edit and green after, reruns earlier checks on the same files or
+    interfaces, records both runs, and never edits an approved test to pass.
+    Behavior-preserving refactors run the existing checks before and after
+    instead. It may record a
     session-only `Ruling R<n>` for a reversible,
     behavior-equivalent implementation detail; consequential choices still
     require user clarification or approval.

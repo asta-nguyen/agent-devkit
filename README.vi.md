@@ -68,6 +68,12 @@ buộc.
 Đây là source tree dùng để phát triển skills. Giữ file canonical trong
 `skills/`; không tạo installation mirror trong `.agents/skills/`.
 
+Session hook của Codex, Claude Code, Cursor và Devin, lệnh `--status` và
+validator của `document-wiki` đều chạy `node`, nên cần có Node.js trong `PATH`
+(CI test với Node 22). Thiếu Node thì hook lỗi và session khởi động không có
+bootstrap; khi đó gọi `using-devkit` thủ công. OpenCode nạp plugin bằng runtime
+riêng của nó.
+
 - **Codex:** `.codex-plugin/` và `hooks/hooks.json` cung cấp plugin integration
   tùy chọn cùng SessionStart bootstrap.
 - **Claude Code:** `.claude-plugin/` dùng `hooks/claude-codex-hooks.json` và
